@@ -29,7 +29,7 @@ options:
                         https://github.com/amkozlov/raxml-ng.
   -p PREDICTOR, --predictor PREDICTOR
                         Filepath of the predictor to use. If not set, assume it is
-                        'predictors/predictor_lgb_v1.0.0.pckl' in the project directory.
+                        'predictors/latest.pckl' in the project directory.
   -o OUTPUT, --output OUTPUT
                         Option to specify a filepath where the result will be written to. The file will contain a
                         single line with only the difficulty.
@@ -55,7 +55,7 @@ from pypythia.prediction import get_all_features
 from pypythia.raxmlng import RAxMLNG
 from pypythia.msa import MSA
 
-predictor = DifficultyPredictor(open("pypythia/predictors/predictor_lgb_v1.0.0.pckl", "rb"))
+predictor = DifficultyPredictor(open("pypythia/predictors/latest.pckl", "rb"))
 raxmlng = RAxMLNG("/path/to/raxml-ng")
 msa = MSA("examples/example.phy")
 
@@ -73,7 +73,7 @@ If you encounter any issues with Python multiprocessing and Pythia please open a
 
 ## Usage Without Installation
 As of version 1.0.1, PyPythia includes a script `prediction_no_install.py` in the root directory. This script contains the single function `predict_difficulty`. 
-Provided a path to an MSA, a path to a trained difficulty predictor (e.g. `pypythia/predictors/predictor_lgb_v1.0.0.pckl`), and a path to an executable of RAxML-NG, this fucntion
+Provided a path to an MSA, a path to a trained difficulty predictor (e.g. `pypythia/predictors/latest.pckl`), and a path to an executable of RAxML-NG, this fucntion
 returns the predicted difficulty without requiring an installation of PyPythia. Note that this script can only be called from PyPythia's root directory.
 
 # Input data
@@ -99,3 +99,10 @@ and therefore on the topological distance measures.
 If you set the command line option `--removeDuplicates`, Pythia will create a reduced alignment with all duplicates removed and predict the difficulty for this reduced alignment.
 For duplicate sequences, the first occurrence of the sequence is kept.
 WARNING: The resulting predicted difficulty is only applicable to the reduced MSA! We recommend to only use the created reduced alignment for your subsequent analyses. 
+
+
+# Predictors
+To continuously and automatically improve the prediction accuracy of Pythia, we regularly extend the training data set and subsequently retrain the predictor. 
+We extend the training data using the anonymized MSAs that we continuously obtain during our RAxML Grove database updates. 
+Note that these MSAs are only available internally in RAxML Grove and are not publicly available.
+As per default, PyPythia uses the lastest predictor `predictors/latest.pckl`. Older versions of the trained predictors are available in the `predictors` directory and can be passed to Pythia (see Usage instructions above). All predictors of versions >= 1.0.0 are trained using DNA, AA, and morphological MSAs. 
