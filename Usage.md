@@ -22,23 +22,21 @@ Parser for optional config file setting.
 
 options:
   -h, --help            show this help message and exit
-  -m MSA, --msa MSA     Multiple Sequence Alignment to predict the difficulty for. Must be in either phylip or fasta
-                        format.
+  -m MSA, --msa MSA     Multiple Sequence Alignment to predict the difficulty for. Must be in either phylip or fasta format.
   -r RAXMLNG, --raxmlng RAXMLNG
-                        Path to the binary of RAxML-NG. For install instructions see
-                        https://github.com/amkozlov/raxml-ng.
+                        Path to the binary of RAxML-NG. For install instructions see https://github.com/amkozlov/raxml-ng.
+  -t THREADS, --threads THREADS
+                        Number of threads to use for parallel parsimony tree inference. If none is set, Pythia uses the parallelization scheme of RAxML-NG that
+                        automatically detects the optimal number of threads for your machine.
   -p PREDICTOR, --predictor PREDICTOR
-                        Filepath of the predictor to use. If not set, assume it is
-                        'predictors/latest.pckl' in the project directory.
+                        Filepath of the predictor to use. If not set, assume it is 'predictors/latest.pckl' in the project directory.
   -o OUTPUT, --output OUTPUT
-                        Option to specify a filepath where the result will be written to. The file will contain a
-                        single line with only the difficulty.
+                        Option to specify a filepath where the result will be written to. The file will contain a single line with only the difficulty.
   -prec PRECISION, --precision PRECISION
                         Set the number of decimals the difficulty should be rounded to. Recommended and default is 2.
   -sT, --storeTrees     If set, stores the parsimony trees as '{msa_name}.parsimony.trees' file.
-  --removeDuplicates    Pythia refuses to predict the difficulty for MSAs containing duplicate sequences. If this
-                        option is set, PyPythia removes the duplicate sequences, stores the reduced MSA as
-                        '{msa_name}.{phy/fasta}.pythia.reduced' and predicts the difficulty for the reduced alignment.
+  --removeDuplicates    Pythia refuses to predict the difficulty for MSAs containing duplicate sequences. If this option is set, PyPythia removes the duplicate
+                        sequences, stores the reduced MSA as '{msa_name}.{phy/fasta}.pythia.reduced' and predicts the difficulty for the reduced alignment.
   -v, --verbose         If set, additionally prints the MSA features.
   -b, --benchmark       If set, time the runtime of the prediction.
   -q, --quiet           If set, Pythia does not print progress updates and only prints the predicted difficulty.
