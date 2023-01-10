@@ -15,10 +15,9 @@ Developed by: Julia Haag
 Latest version: https://github.com/tschuelia/PyPythia
 Questions/problems/suggestions? Please open an issue on GitHub.
 
-usage: pythia [-h] -m MSA -r RAXMLNG [-p PREDICTOR] [-o OUTPUT] [-prec PRECISION] [-sT] [--removeDuplicates] [-v] [-b]
-              [-q]
+usage: pythia [-h] -m MSA -r RAXMLNG [-t THREADS] [-p PREDICTOR] [-o OUTPUT] [-prec PRECISION] [-sT] [--removeDuplicates] [-v] [-b] [-q]
 
-Parser for optional config file setting.
+Parser for Pythia command line options.
 
 options:
   -h, --help            show this help message and exit
