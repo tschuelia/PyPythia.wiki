@@ -76,6 +76,14 @@ As of version 1.0.1, PyPythia includes a script `prediction_no_install.py` in th
 Provided a path to an MSA, a path to a trained difficulty predictor (e.g. `pypythia/predictors/latest.pckl`), and a path to an executable of RAxML-NG, this fucntion
 returns the predicted difficulty without requiring an installation of PyPythia. Note that this script can only be called from PyPythia's root directory.
 
+To use this script, open it using your favorite text editor / python IDE and add the following at the end:
+```python
+msa_file = "path/to/your/msa"  # the file path of your MSA, can be either relative or absolute
+raxmlng_exe_path = "path/to/raxml-ng/bin/raxml-ng"  # path pointing to the RAxML-NG executable on your system
+predictor_path = "pypythia/predictors/latest.pckl"
+predict_difficulty(msa_file, predictor_path, raxmlng_exe_path)
+```
+
 # Input data
 ### Supported file types
 The input for Pythia is an MSA file in either Phylip or FASTA format. 
