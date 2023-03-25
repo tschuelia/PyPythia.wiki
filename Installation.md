@@ -1,5 +1,5 @@
 ## Requirements
-In order to use this difficulty prediction, you need RAxML-NG installed somewhere on your system. You can find the install instructions [here](https://github.com/amkozlov/raxml-ng).
+In order to use this difficulty prediction, you need RAxML-NG installed somewhere on your system. You can find the install instructions [here](https://github.com/amkozlov/raxml-ng). 
 
 ## Install using pip
 The easiest way to install Pythia is to use the python package manager pip:
@@ -28,6 +28,8 @@ pip install .
 Verify the correct installation by running `pythia -h`.
 
 ## Troubleshooting
+Most issues when installing Pythia seem to arise from broken or non-working LightGBM installations. If you encounter any such problem, and none of the following options help, please refer to the LightGBM [installation instructions](https://github.com/microsoft/LightGBM/tree/master/python-package) for your operating system and install LightGBM manually _before_ repeating the Pythia installation as described above.
+
 ### Installing on M1 chips
 Installing on MacBooks with M1 chips caused some trouble for some users that seem to be caused by LightGBM's multiprocessing support. If you encounter any errors with the log pointing to LightGBM, the first thing you could try is to install LightGBM using [homebrew](https://brew.sh/index):
 ```
