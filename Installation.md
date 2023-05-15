@@ -42,7 +42,7 @@ If this does not solve your problem, you can try to install LightGBM manually us
 ```
 pip install lightgbm --install-option=--nomp
 ```
-and then rerun the installation of PyPythia.
+and then rerun the installation of PyPythia. Thanks [@willbour](https://github.com/willbour) for finding the fix for this!
 
 ### Running Pythia
 If you are having trouble running pythia, you can also replace `pythia` with `python pypythia/prediction.py`. For this to work you need to install Pythia from source and you need to be in the PyPythia directory (which you should be after the installation).
