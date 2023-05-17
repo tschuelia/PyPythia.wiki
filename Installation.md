@@ -1,11 +1,17 @@
 ## Requirements
 In order to use this difficulty prediction, you need RAxML-NG installed somewhere on your system. You can find the install instructions [here](https://github.com/amkozlov/raxml-ng). 
 
+## Install using conda (recommended)
+I'm currently working on a conda-forge PyPythia package, for now please refer to one of the installation instructions below :-) 
+
+
 ## Install using pip
-The easiest way to install Pythia is to use the python package manager pip:
+You can also install Pythia using the python package manager pip:
 ```
 pip install git+https://github.com/tschuelia/PyPythia.git
 ```
+
+Please note that this can lead to issues with package versions and dependencies when installing in an existing (conda) environment.
 
 Verify the correct installation by running `pythia -h`.
 
@@ -43,6 +49,32 @@ If this does not solve your problem, you can try to install LightGBM manually us
 pip install lightgbm --install-option=--nomp
 ```
 and then rerun the installation of PyPythia. Thanks [@willbour](https://github.com/willbour) for finding the fix for this!
+
+### Using a clean conda environment
+When using conda and installing PyPythia using pip in an existing environment, you might encounter dependency or version related issues. To check whether this is the case or you have a general issue with Pythia please try to create a new, clean conda environment:
+
+1. Paste the following environment specification into a file called `environment.yml`:
+```
+name: pythia
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - pandas
+  - biopython
+  - scikit-learn >= 1.0
+  - lightgbm >= 3.3
+  - shap >= 0.41
+  - matplotlib
+  - pip
+  - pip:
+    - git+https://github.com/tschuelia/PyPythia.git@1.1.0
+```
+If you want to install a different version of Pythia, you can change the git tag by replacing `@1.1.0` with the version you need.
+
+2. Activate the conda environment: `conda activate pythia`
+3. Try to (re)run Pythia.
+
 
 ### Running Pythia
 If you are having trouble running pythia, you can also replace `pythia` with `python pypythia/prediction.py`. For this to work you need to install Pythia from source and you need to be in the PyPythia directory (which you should be after the installation).
