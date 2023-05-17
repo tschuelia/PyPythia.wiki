@@ -10,12 +10,12 @@ The output will be something like `The predicted difficulty for MSA examples/exa
 
 The following options are available:
 ```commandline
-PyPythia version 1.0.1 released by The Exelixis Lab
+PyPythia version 1.1.0 released by The Exelixis Lab
 Developed by: Julia Haag
 Latest version: https://github.com/tschuelia/PyPythia
 Questions/problems/suggestions? Please open an issue on GitHub.
 
-usage: pythia [-h] -m MSA -r RAXMLNG [-t THREADS] [-p PREDICTOR] [-o OUTPUT] [-prec PRECISION] [-sT] [--removeDuplicates] [-v] [-b] [-q]
+usage: pythia [-h] -m MSA -r RAXMLNG [-t THREADS] [-p PREDICTOR] [-o OUTPUT] [-prec PRECISION] [-sT] [--removeDuplicates] [--shap] [-v] [-b] [-q]
 
 Parser for Pythia command line options.
 
@@ -25,8 +25,7 @@ options:
   -r RAXMLNG, --raxmlng RAXMLNG
                         Path to the binary of RAxML-NG. For install instructions see https://github.com/amkozlov/raxml-ng.
   -t THREADS, --threads THREADS
-                        Number of threads to use for parallel parsimony tree inference. If none is set, Pythia uses the parallelization scheme of RAxML-NG that
-                        automatically detects the optimal number of threads for your machine.
+                        Number of threads to use for parallel parsimony tree inference. If none is set, Pythia uses the parallelization scheme of RAxML-NG that automatically detects the optimal number of threads for your machine.
   -p PREDICTOR, --predictor PREDICTOR
                         Filepath of the predictor to use. If not set, assume it is 'predictors/latest.pckl' in the project directory.
   -o OUTPUT, --output OUTPUT
@@ -34,8 +33,8 @@ options:
   -prec PRECISION, --precision PRECISION
                         Set the number of decimals the difficulty should be rounded to. Recommended and default is 2.
   -sT, --storeTrees     If set, stores the parsimony trees as '{msa_name}.parsimony.trees' file.
-  --removeDuplicates    Pythia refuses to predict the difficulty for MSAs containing duplicate sequences. If this option is set, PyPythia removes the duplicate
-                        sequences, stores the reduced MSA as '{msa_name}.{phy/fasta}.pythia.reduced' and predicts the difficulty for the reduced alignment.
+  --removeDuplicates    Pythia refuses to predict the difficulty for MSAs containing duplicate sequences. If this option is set, PyPythia removes the duplicate sequences, stores the reduced MSA as '{msa_name}.{phy/fasta}.pythia.reduced' and predicts the difficulty for the reduced alignment.
+  --shap                If set, computes the shapley values of the prediction as waterfall plot in '{msa_name}.shap.pdf'. When using this option, make sure you understand what shapley values are and how to interpret this plot.For details on shapley values refer to the wiki: TODO.
   -v, --verbose         If set, additionally prints the MSA features.
   -b, --benchmark       If set, time the runtime of the prediction.
   -q, --quiet           If set, Pythia does not print progress updates and only prints the predicted difficulty.
@@ -111,3 +110,30 @@ To continuously and automatically improve the prediction accuracy of Pythia, we 
 We extend the training data using the anonymized MSAs that we continuously obtain during our RAxML Grove database updates. 
 Note that these MSAs are only available internally in RAxML Grove and are not publicly available.
 As per default, PyPythia uses the lastest predictor `predictors/latest.pckl`. Older versions of the trained predictors are available in the `predictors` directory and can be passed to Pythia (see Usage instructions above). All predictors of versions >= 1.0.0 are trained using DNA, AA, and morphological MSAs. 
+
+
+# Shapley Values
+As of version 1.1.0, Pythia includes an option to plot Shapley values for a prediction. The interpretation of Shapley values is not straight-forward and we emphasize the importance of learning about these values before drawing conclusions based on the resulting plot!
+We provide the Shapley values as waterfall plot. 
+In the following, we briefly describe what Shapley values are, what a waterfall plot is, and how you can interpret this plot.
+It is important to note that Shapley values are not the same as feature importances. Predicting the difficulty of two distinct MSAs will lead to two distinct waterfall plots. 
+
+## Shapley Values
+Based on the training data, our difficulty predictor Pythia has learned a base line difficulty. This base line difficulty is the expected value for every new prediction. Starting off this base line, Pythia adjusts its prediction using the features of the MSA. To determine how much each feature contributes to this change, ultimately leading to the final prediction is estimated by Shapley values. Since Pythia is a tree-based regressor, computing the Shapley values requires some advanced mathematics that I won't go into detail about here. If you are interested in this check out the links in the More Details section below. Due to the calculation of Shapley values, the value for one feature is NOT the difference in prediction when removing this feature. The Shapley value for one feature can only be interpreted considering all feature values together for a specific set of feature values. 
+
+## Waterfall plot
+The following figure shows an exemplary waterfall plot output for the MSA `example/example.py` and Pythia version 1.1.0.
+
+
+
+The x-axis depicts the difficulty and the y-axis the features alongside the respective feature value. The features are sorted by their Shapley value with the highest contribution on top. You can read the plot as follows. The base line difficulty that Pythia v1.1.0 learned is 0.35, as indicated by the `E[f(x)] = 0.35` on the x-axis. The `proportion_invariant` feature contributed to the overall prediction with a shift towards `1.0` (more difficult) of `0.01`, so *in combination with the other features*, a `proportion_invariant` of `0.341` indicates that the MSA is slightly more difficult than the average difficulty in the training set. We emphasize that the *combination with the other features* part, since the same value for `proportion_invariant` with a different MSA and different feature values for the remaining features might lead to a substantially different contribution to the overall prediction. 
+The feature with the highest impact for this example is the patterns-over-taxa ratio (`num_patterns/num_taxa`). The overall contribution is 0.23 towards `0.0`, meaning it shifts the overall prediction towards `easy`. 
+
+
+
+
+## More Details
+For further information please refer to [this great book on interpretable ML](https://christophm.github.io/interpretable-ml-book/shapley.html), the [documentation of the `shap` package](https://shap.readthedocs.io/en/latest/index.html), especially [their notes on the interpretability of Shapley values](https://shap.readthedocs.io/en/latest/example_notebooks/overviews/Be%20careful%20when%20interpreting%20predictive%20models%20in%20search%20of%20causal%C2%A0insights.html#Be-careful-when-interpreting-predictive-models-in-search-of-causal%C2%A0insights). 
+
+
+
