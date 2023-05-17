@@ -111,6 +111,8 @@ We extend the training data using the anonymized MSAs that we continuously obtai
 Note that these MSAs are only available internally in RAxML Grove and are not publicly available.
 As per default, PyPythia uses the lastest predictor `predictors/latest.pckl`. Older versions of the trained predictors are available in the `predictors` directory and can be passed to Pythia (see Usage instructions above). All predictors of versions >= 1.0.0 are trained using DNA, AA, and morphological MSAs. 
 
+Note that the predictions for the same MSA can be different when using different versions of Pythia.
+
 
 # Shapley Values
 As of version 1.1.0, Pythia includes an option to plot Shapley values for a prediction. The interpretation of Shapley values is not straight-forward and we emphasize the importance of learning about these values before drawing conclusions based on the resulting plot!
