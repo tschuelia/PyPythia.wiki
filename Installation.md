@@ -1,6 +1,7 @@
 ## Requirements
 In order to use this difficulty prediction, you need RAxML-NG installed somewhere on your system. You can find the install instructions [here](https://github.com/amkozlov/raxml-ng). 
 
+
 ## Install using conda (recommended)
 I'm currently working on a conda-forge PyPythia package, for now please refer to one of the installation instructions below :-) 
 
@@ -35,6 +36,9 @@ Verify the correct installation by running `pythia -h`.
 
 ## Troubleshooting
 Most issues when installing Pythia seem to arise from broken or non-working LightGBM installations. If you encounter any such problem, and none of the following options help, please refer to the LightGBM [installation instructions](https://github.com/microsoft/LightGBM/tree/master/python-package) for your operating system and install LightGBM manually _before_ repeating the Pythia installation as described above.
+
+### Python version
+Since Pythia version 1.1.0 we provide the option to output the Shapley values for your prediction. Currently, the `shap` package does not support Python Version 3.11. The requirements should take care of the correct Python version, but if you encounter any issues, please first check that the Python version is <3.11. You can do so by typing `python --version` in your terminal and checking the output.
 
 ### Installing on M1 chips
 Installing on MacBooks with M1 chips caused some trouble for some users that seem to be caused by LightGBM's multiprocessing support. If you encounter any errors with the log pointing to LightGBM, the first thing you could try is to install LightGBM using [homebrew](https://brew.sh/index):
