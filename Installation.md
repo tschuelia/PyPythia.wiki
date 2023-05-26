@@ -3,7 +3,10 @@ In order to use this difficulty prediction, you need RAxML-NG installed somewher
 
 
 ## Install using conda (recommended)
-I'm currently working on a conda-forge PyPythia package, for now please refer to one of the installation instructions below :-) 
+The easiest (and recommended) way to install PyPythia is by using conda:
+```
+conda install pypythia -c conda-forge
+```
 
 
 ## Install using pip
