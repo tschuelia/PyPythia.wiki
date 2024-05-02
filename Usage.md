@@ -5,7 +5,10 @@ If you only want to predict the difficulty for a single MSA, you can query the p
 ```commandline
 pythia --msa examples/example.phy --raxmlng /path/to/raxml-ng
 ```
-The output will be something like `The predicted difficulty for MSA examples/example.phy is: 0.08.`, telling us that example.phy is an easy dataset. In fact, this dataset exhibits a single likelihood peak.  
+Note that when you installed PyPythia using conda, you will have to download the `example.phy` and adjust the path accordingly.
+
+The output will be something like `The predicted difficulty for MSA examples/example.phy is: 0.16.`, telling us that example.phy is an easy dataset. In fact, this dataset exhibits a single likelihood peak. Depending on the predictor version you are using, the actual value might slightly differ. This is expected and nothing to worry about 🙂
+  
 *Note that Pythia can also handle FASTA input files, see section Input Data below.*
 
 The following options are available:
