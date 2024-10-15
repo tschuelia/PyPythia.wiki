@@ -13,12 +13,13 @@ The output will be something like `The predicted difficulty for MSA examples/exa
 
 The following options are available:
 ```commandline
-PyPythia version 1.1.0 released by The Exelixis Lab
+PyPythia version 1.2.0 released by The Exelixis Lab
 Developed by: Julia Haag
 Latest version: https://github.com/tschuelia/PyPythia
 Questions/problems/suggestions? Please open an issue on GitHub.
 
-usage: pythia [-h] -m MSA -r RAXMLNG [-t THREADS] [-p PREDICTOR] [-o OUTPUT] [-prec PRECISION] [-sT] [--removeDuplicates] [--shap] [-v] [-b] [-q]
+usage: pythia [-h] -m MSA -r RAXMLNG [-t THREADS] [-p PREDICTOR] [-o OUTPUT] [-prec PRECISION] [-sT] [--removeDuplicates] [--forceDuplicates]
+              [--shap] [-v] [-b] [-q]
 
 Parser for Pythia command line options.
 
@@ -28,16 +29,24 @@ options:
   -r RAXMLNG, --raxmlng RAXMLNG
                         Path to the binary of RAxML-NG. For install instructions see https://github.com/amkozlov/raxml-ng.
   -t THREADS, --threads THREADS
-                        Number of threads to use for parallel parsimony tree inference. If none is set, Pythia uses the parallelization scheme of RAxML-NG that automatically detects the optimal number of threads for your machine.
+                        Number of threads to use for parallel parsimony tree inference. If none is set, Pythia uses the parallelization scheme
+                        of RAxML-NG that automatically detects the optimal number of threads for your machine.
   -p PREDICTOR, --predictor PREDICTOR
                         Filepath of the predictor to use. If not set, assume it is 'predictors/latest.pckl' in the project directory.
   -o OUTPUT, --output OUTPUT
-                        Option to specify a filepath where the result will be written to. The file will contain a single line with only the difficulty.
+                        Option to specify a filepath where the result will be written to. The file will contain a single line with only the
+                        difficulty.
   -prec PRECISION, --precision PRECISION
                         Set the number of decimals the difficulty should be rounded to. Recommended and default is 2.
   -sT, --storeTrees     If set, stores the parsimony trees as '{msa_name}.parsimony.trees' file.
-  --removeDuplicates    Pythia refuses to predict the difficulty for MSAs containing duplicate sequences. If this option is set, PyPythia removes the duplicate sequences, stores the reduced MSA as '{msa_name}.{phy/fasta}.pythia.reduced' and predicts the difficulty for the reduced alignment.
-  --shap                If set, computes the shapley values of the prediction as waterfall plot in '{msa_name}.shap.pdf'. When using this option, make sure you understand what shapley values are and how to interpret this plot.For details on shapley values refer to the wiki: TODO.
+  --removeDuplicates    Pythia refuses to predict the difficulty for MSAs containing duplicate sequences. If this option is set, PyPythia
+                        removes the duplicate sequences, stores the reduced MSA as '{msa_name}.{phy/fasta}.pythia.reduced' and predicts the
+                        difficulty for the reduced alignment.
+  --forceDuplicates     Per default, Pythia refuses to predict the difficulty for MSAs containing duplicate sequences. Set this option if you
+                        are absolutely sure that you want to predict the difficulty for this MSA.
+  --shap                If set, computes the shapley values of the prediction as waterfall plot in '{msa_name}.shap.pdf'. When using this
+                        option, make sure you understand what shapley values are and how to interpret this plot.For details on shapley values
+                        refer to the wiki: https://github.com/tschuelia/PyPythia/wiki/Usage#shapley-values.
   -v, --verbose         If set, additionally prints the MSA features.
   -b, --benchmark       If set, time the runtime of the prediction.
   -q, --quiet           If set, Pythia does not print progress updates and only prints the predicted difficulty.
